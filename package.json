@@ -1,0 +1,11 @@
+{
+  "name": "crmclinica",
+  "private": true,
+  "type": "module",
+  "description": "CRM comercial de la clínica del Dr. Jorge Vives",
+  "scripts": {
+    "test": "node scripts/test-csv.mjs",
+    "test:db": "scripts/test-db.sh",
+    "test:ui": "node scripts/ui-test.mjs"
+  }
+}

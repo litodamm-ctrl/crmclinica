@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRM Clínica Dr. Vives</title>
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#16181d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="login" class="login" hidden>
+  <form id="loginForm" class="loginCard">
+    <div class="logo"><b>V</b><span>Clínica Dr. Vives<small>CRM comercial</small></span></div>
+    <h1>Tu jornada empieza aquí</h1>
+    <label for="lgEmail">Correo</label><input id="lgEmail" type="email" autocomplete="username" required>
+    <label for="lgPass">Clave</label><input id="lgPass" type="password" autocomplete="current-password" required minlength="6">
+    <div id="lgNameRow" hidden><label for="lgName">Tu nombre</label><input id="lgName" autocomplete="name"></div>
+    <button class="pri" id="lgBtn">Ingresar</button>
+    <button type="button" id="lgToggle" class="link">¿Primera vez? Crear cuenta</button>
+    <p id="lgMsg" class="tag"></p>
+  </form>
+</div>
+
+<div id="app" class="app" hidden>
+<aside>
+  <div class="logo"><b>V</b><span>Clínica Dr. Vives<small id="meName">CRM comercial</small></span></div>
+  <nav id="nav"></nav>
+  <div class="wa" id="waSide">WhatsApp · cargando…</div>
+  <button class="link side" id="logout">Cerrar sesión</button>
+</aside>
+<main id="main"></main>
+</div>
+
+<dialog id="dlg"><div id="dlgBody"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

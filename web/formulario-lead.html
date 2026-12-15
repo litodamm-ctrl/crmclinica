@@ -1,0 +1,36 @@
+<!-- Formulario para drjorgevives.com: cada envío entra al CRM como lead nuevo.
+     Pega este bloque en la web y cambia SUPABASE_URL y SUPABASE_KEY por los del proyecto de la clínica (los mismos de public/config.js). -->
+<form id="crm-lead" style="display:grid;gap:10px;max-width:420px">
+  <input name="nombre" placeholder="Nombre completo" required>
+  <input name="celular" placeholder="Celular / WhatsApp" required inputmode="tel">
+  <input name="correo" type="email" placeholder="Correo (opcional)">
+  <select name="interes">
+    <option value="">¿Qué tratamiento te interesa?</option>
+    <option>Bótox</option><option>Ácido hialurónico</option><option>Aumento de labios</option><option>Armonización facial</option>
+    <option>Bioestimuladores</option><option>Endolifting</option><option>Corrección de rellenos</option><option>Capilar</option>
+    <option>Ecografía</option><option>Otro</option>
+  </select>
+  <label style="font-size:14px"><input type="checkbox" name="autoriza"> Autorizo recibir información y recordatorios por WhatsApp y correo (Ley 1581 de 2012).</label>
+  <button>Quiero mi valoración</button>
+  <p id="crm-lead-msg" style="font-size:14px"></p>
+</form>
+<script>
+(function () {
+  var SUPABASE_URL = 'https://TU-PROYECTO.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_xxxxxxxxxxxxxxxx';
+  var f = document.getElementById('crm-lead');
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var d = new FormData(f), msg = document.getElementById('crm-lead-msg');
+    fetch(SUPABASE_URL + '/rest/v1/rpc/capture_lead', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: SUPABASE_KEY },
+      body: JSON.stringify({ p_name: d.get('nombre'), p_phone: d.get('celular'), p_email: d.get('correo') || null,
+        p_interest: d.get('interes') || null, p_source: 'Web', p_consent: !!d.get('autoriza') })
+    }).then(function (r) {
+      msg.textContent = r.ok ? '¡Gracias! Te escribiremos por WhatsApp muy pronto.' : 'No pudimos enviar tus datos. Escríbenos al WhatsApp.';
+      if (r.ok) f.reset();
+    }).catch(function () { msg.textContent = 'No pudimos enviar tus datos. Escríbenos al WhatsApp.'; });
+  });
+})();
+</script>
