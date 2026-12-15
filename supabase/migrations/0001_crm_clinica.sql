@@ -88,7 +88,7 @@ create table patients (
 create unique index patients_phone_uq on patients(phone) where phone is not null and phone <> '';
 create index patients_stage_idx on patients(stage);
 
-create function normalize_phone(p text) returns text language plpgsql immutable as $$
+create function normalize_phone(p text) returns text language plpgsql immutable set search_path = public as $$
 declare d text := regexp_replace(coalesce(p,''), '\D', '', 'g');
 begin
   if d = '' then return null; end if;
@@ -96,7 +96,7 @@ begin
   return d;
 end $$;
 
-create function patients_before() returns trigger language plpgsql as $$
+create function patients_before() returns trigger language plpgsql set search_path = public as $$
 begin
   new.phone := normalize_phone(new.phone);
   new.updated_at := now();
@@ -242,7 +242,7 @@ begin
 end $$;
 
 -- Pasos que no son comerciales (cuidados y control) se envían aunque no haya autorización de marketing.
-create function needs_consent(p_kind text) returns boolean language sql immutable as
+create function needs_consent(p_kind text) returns boolean language sql immutable set search_path = public as
 $$ select p_kind not in ('cuidados','control','sesion') $$;
 
 -- Genera la cola del día. La corre pg_cron cada mañana y también el botón «Generar ahora».
